@@ -128,7 +128,7 @@ body.menu-open{overflow:hidden}
 /* ---------- hero ---------- */
 .hero-track{height:210vh;height:210svh;position:relative;background:#fff}
 .hero{
-  --wl:45.2%;--tpad:12.6vh;
+  --wl:45.2%;--tpad:15vh;
   position:sticky;top:0;height:100vh;height:100svh;overflow:clip;isolation:isolate;background:#fff;
 }
 .hero-stage{
@@ -148,15 +148,16 @@ body.menu-open{overflow:hidden}
 .hero-water{
   position:absolute;inset:0;z-index:3;pointer-events:none;
   background:url("assets/hero-water.webp") center bottom / cover no-repeat;
-  clip-path:inset(calc(var(--wl) - 3.4%) 0 0 0);
-  -webkit-clip-path:inset(calc(var(--wl) - 3.4%) 0 0 0);
+  clip-path:inset(calc(var(--wl) - 4.2%) 0 0 0);
+  -webkit-clip-path:inset(calc(var(--wl) - 4.2%) 0 0 0);
 }
 .hero-surf{
-  position:absolute;left:0;top:calc(var(--wl) - 7%);width:200%;height:14%;z-index:4;
-  pointer-events:none;display:block;
+  position:absolute;left:0;top:calc(var(--wl) - 5%);width:200%;height:9.6%;z-index:4;
+  pointer-events:none;display:block;will-change:transform;
 }
-.hero-surf .sw-a{fill:#fff;animation:surfMove 22s linear infinite}
-.hero-surf .sw-b{fill:#fff;opacity:.72;animation:surfMove 34s linear infinite reverse}
+.hero-surf path{fill:#fff}
+.surf-a{animation:surfMove 24s linear infinite}
+.surf-b{top:calc(var(--wl) - 4.3%);opacity:.72;animation:surfMove 38s linear infinite reverse}
 @keyframes surfMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero-spark{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
 
@@ -302,9 +303,10 @@ body.menu-open{overflow:hidden}
 .stat-ring circle{fill:none;stroke-width:2.6}
 .stat-ring .bg{stroke:rgba(224,242,254,.14)}
 .stat-ring .fg{stroke:#7DD3FC;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 6px rgba(125,211,252,.8))}
-.stat-v{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;line-height:1}
+.stat-v{position:absolute;inset:0;display:grid;place-items:center}
+.stat-v-in{display:inline-flex;align-items:baseline;line-height:1}
 .stat-v-n{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,3.3vw,46px);letter-spacing:-.01em}
-.stat-v i{font-family:var(--mono);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.02em;color:#9BE0FF;margin-left:2px;align-self:center}
+.stat-v i{font-family:var(--mono);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.02em;color:#9BE0FF;margin-left:3px}
 .stat-label{font-size:13.5px;font-weight:600;color:rgba(234,247,255,.88);line-height:1.5;margin-top:2px}
 .stat-label small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7DD3FC;margin-bottom:5px;font-weight:500}
 
@@ -383,7 +385,7 @@ body.menu-open{overflow:hidden}
   .foot-brand{grid-column:1/-1}
 }
 @media (min-width:761px){
-  .hero{--wl:46.4%;--tpad:19.5vh}
+  .hero{--wl:46.2%;--tpad:24vh}
 }
 @media (max-width:760px){
   .hero-meta{top:66px;flex-direction:column;gap:12px;font-size:11px}
@@ -473,9 +475,11 @@ body.menu-open{overflow:hidden}
     <div class="hero-stage" id="heroStage">
       <h1 class="hero-title" id="heroTitle" aria-label="Daylight">Daylight</h1>
       <div class="hero-water" id="heroWater" aria-hidden="true"></div>
-      <svg class="hero-surf" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="sw-a" d="M0 0H2880V58.0L2868 54.6L2856 51.2L2844 48.0L2832 45.1L2820 42.4L2808 40.2L2796 38.4L2784 37.1L2772 36.3L2760 36.0L2748 36.3L2736 37.1L2724 38.4L2712 40.2L2700 42.4L2688 45.1L2676 48.0L2664 51.2L2652 54.6L2640 58.0L2628 61.4L2616 64.8L2604 68.0L2592 70.9L2580 73.6L2568 75.8L2556 77.6L2544 78.9L2532 79.7L2520 80.0L2508 79.7L2496 78.9L2484 77.6L2472 75.8L2460 73.6L2448 70.9L2436 68.0L2424 64.8L2412 61.4L2400 58.0L2388 54.6L2376 51.2L2364 48.0L2352 45.1L2340 42.4L2328 40.2L2316 38.4L2304 37.1L2292 36.3L2280 36.0L2268 36.3L2256 37.1L2244 38.4L2232 40.2L2220 42.4L2208 45.1L2196 48.0L2184 51.2L2172 54.6L2160 58.0L2148 61.4L2136 64.8L2124 68.0L2112 70.9L2100 73.6L2088 75.8L2076 77.6L2064 78.9L2052 79.7L2040 80.0L2028 79.7L2016 78.9L2004 77.6L1992 75.8L1980 73.6L1968 70.9L1956 68.0L1944 64.8L1932 61.4L1920 58.0L1908 54.6L1896 51.2L1884 48.0L1872 45.1L1860 42.4L1848 40.2L1836 38.4L1824 37.1L1812 36.3L1800 36.0L1788 36.3L1776 37.1L1764 38.4L1752 40.2L1740 42.4L1728 45.1L1716 48.0L1704 51.2L1692 54.6L1680 58.0L1668 61.4L1656 64.8L1644 68.0L1632 70.9L1620 73.6L1608 75.8L1596 77.6L1584 78.9L1572 79.7L1560 80.0L1548 79.7L1536 78.9L1524 77.6L1512 75.8L1500 73.6L1488 70.9L1476 68.0L1464 64.8L1452 61.4L1440 58.0L1428 54.6L1416 51.2L1404 48.0L1392 45.1L1380 42.4L1368 40.2L1356 38.4L1344 37.1L1332 36.3L1320 36.0L1308 36.3L1296 37.1L1284 38.4L1272 40.2L1260 42.4L1248 45.1L1236 48.0L1224 51.2L1212 54.6L1200 58.0L1188 61.4L1176 64.8L1164 68.0L1152 70.9L1140 73.6L1128 75.8L1116 77.6L1104 78.9L1092 79.7L1080 80.0L1068 79.7L1056 78.9L1044 77.6L1032 75.8L1020 73.6L1008 70.9L996 68.0L984 64.8L972 61.4L960 58.0L948 54.6L936 51.2L924 48.0L912 45.1L900 42.4L888 40.2L876 38.4L864 37.1L852 36.3L840 36.0L828 36.3L816 37.1L804 38.4L792 40.2L780 42.4L768 45.1L756 48.0L744 51.2L732 54.6L720 58.0L708 61.4L696 64.8L684 68.0L672 70.9L660 73.6L648 75.8L636 77.6L624 78.9L612 79.7L600 80.0L588 79.7L576 78.9L564 77.6L552 75.8L540 73.6L528 70.9L516 68.0L504 64.8L492 61.4L480 58.0L468 54.6L456 51.2L444 48.0L432 45.1L420 42.4L408 40.2L396 38.4L384 37.1L372 36.3L360 36.0L348 36.3L336 37.1L324 38.4L312 40.2L300 42.4L288 45.1L276 48.0L264 51.2L252 54.6L240 58.0L228 61.4L216 64.8L204 68.0L192 70.9L180 73.6L168 75.8L156 77.6L144 78.9L132 79.7L120 80.0L108 79.7L96 78.9L84 77.6L72 75.8L60 73.6L48 70.9L36 68.0L24 64.8L12 61.4L0 58.0Z"/>
-        <path class="sw-b" d="M0 0H2880V65.4L2868 63.7L2856 61.4L2844 58.8L2832 55.9L2820 52.8L2808 49.7L2796 46.6L2784 43.8L2772 41.4L2760 39.4L2748 38.0L2736 37.2L2724 37.0L2712 37.5L2700 38.6L2688 40.3L2676 42.6L2664 45.2L2652 48.1L2640 51.2L2628 54.3L2616 57.4L2604 60.2L2592 62.6L2580 64.6L2568 66.0L2556 66.8L2544 67.0L2532 66.5L2520 65.4L2508 63.7L2496 61.4L2484 58.8L2472 55.9L2460 52.8L2448 49.7L2436 46.6L2424 43.8L2412 41.4L2400 39.4L2388 38.0L2376 37.2L2364 37.0L2352 37.5L2340 38.6L2328 40.3L2316 42.6L2304 45.2L2292 48.1L2280 51.2L2268 54.3L2256 57.4L2244 60.2L2232 62.6L2220 64.6L2208 66.0L2196 66.8L2184 67.0L2172 66.5L2160 65.4L2148 63.7L2136 61.4L2124 58.8L2112 55.9L2100 52.8L2088 49.7L2076 46.6L2064 43.8L2052 41.4L2040 39.4L2028 38.0L2016 37.2L2004 37.0L1992 37.5L1980 38.6L1968 40.3L1956 42.6L1944 45.2L1932 48.1L1920 51.2L1908 54.3L1896 57.4L1884 60.2L1872 62.6L1860 64.6L1848 66.0L1836 66.8L1824 67.0L1812 66.5L1800 65.4L1788 63.7L1776 61.4L1764 58.8L1752 55.9L1740 52.8L1728 49.7L1716 46.6L1704 43.8L1692 41.4L1680 39.4L1668 38.0L1656 37.2L1644 37.0L1632 37.5L1620 38.6L1608 40.3L1596 42.6L1584 45.2L1572 48.1L1560 51.2L1548 54.3L1536 57.4L1524 60.2L1512 62.6L1500 64.6L1488 66.0L1476 66.8L1464 67.0L1452 66.5L1440 65.4L1428 63.7L1416 61.4L1404 58.8L1392 55.9L1380 52.8L1368 49.7L1356 46.6L1344 43.8L1332 41.4L1320 39.4L1308 38.0L1296 37.2L1284 37.0L1272 37.5L1260 38.6L1248 40.3L1236 42.6L1224 45.2L1212 48.1L1200 51.2L1188 54.3L1176 57.4L1164 60.2L1152 62.6L1140 64.6L1128 66.0L1116 66.8L1104 67.0L1092 66.5L1080 65.4L1068 63.7L1056 61.4L1044 58.8L1032 55.9L1020 52.8L1008 49.7L996 46.6L984 43.8L972 41.4L960 39.4L948 38.0L936 37.2L924 37.0L912 37.5L900 38.6L888 40.3L876 42.6L864 45.2L852 48.1L840 51.2L828 54.3L816 57.4L804 60.2L792 62.6L780 64.6L768 66.0L756 66.8L744 67.0L732 66.5L720 65.4L708 63.7L696 61.4L684 58.8L672 55.9L660 52.8L648 49.7L636 46.6L624 43.8L612 41.4L600 39.4L588 38.0L576 37.2L564 37.0L552 37.5L540 38.6L528 40.3L516 42.6L504 45.2L492 48.1L480 51.2L468 54.3L456 57.4L444 60.2L432 62.6L420 64.6L408 66.0L396 66.8L384 67.0L372 66.5L360 65.4L348 63.7L336 61.4L324 58.8L312 55.9L300 52.8L288 49.7L276 46.6L264 43.8L252 41.4L240 39.4L228 38.0L216 37.2L204 37.0L192 37.5L180 38.6L168 40.3L156 42.6L144 45.2L132 48.1L120 51.2L108 54.3L96 57.4L84 60.2L72 62.6L60 64.6L48 66.0L36 66.8L24 67.0L12 66.5L0 65.4Z"/>
+      <svg class="hero-surf surf-a" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H2880V58.0L2868 54.6L2856 51.2L2844 48.0L2832 45.1L2820 42.4L2808 40.2L2796 38.4L2784 37.1L2772 36.3L2760 36.0L2748 36.3L2736 37.1L2724 38.4L2712 40.2L2700 42.4L2688 45.1L2676 48.0L2664 51.2L2652 54.6L2640 58.0L2628 61.4L2616 64.8L2604 68.0L2592 70.9L2580 73.6L2568 75.8L2556 77.6L2544 78.9L2532 79.7L2520 80.0L2508 79.7L2496 78.9L2484 77.6L2472 75.8L2460 73.6L2448 70.9L2436 68.0L2424 64.8L2412 61.4L2400 58.0L2388 54.6L2376 51.2L2364 48.0L2352 45.1L2340 42.4L2328 40.2L2316 38.4L2304 37.1L2292 36.3L2280 36.0L2268 36.3L2256 37.1L2244 38.4L2232 40.2L2220 42.4L2208 45.1L2196 48.0L2184 51.2L2172 54.6L2160 58.0L2148 61.4L2136 64.8L2124 68.0L2112 70.9L2100 73.6L2088 75.8L2076 77.6L2064 78.9L2052 79.7L2040 80.0L2028 79.7L2016 78.9L2004 77.6L1992 75.8L1980 73.6L1968 70.9L1956 68.0L1944 64.8L1932 61.4L1920 58.0L1908 54.6L1896 51.2L1884 48.0L1872 45.1L1860 42.4L1848 40.2L1836 38.4L1824 37.1L1812 36.3L1800 36.0L1788 36.3L1776 37.1L1764 38.4L1752 40.2L1740 42.4L1728 45.1L1716 48.0L1704 51.2L1692 54.6L1680 58.0L1668 61.4L1656 64.8L1644 68.0L1632 70.9L1620 73.6L1608 75.8L1596 77.6L1584 78.9L1572 79.7L1560 80.0L1548 79.7L1536 78.9L1524 77.6L1512 75.8L1500 73.6L1488 70.9L1476 68.0L1464 64.8L1452 61.4L1440 58.0L1428 54.6L1416 51.2L1404 48.0L1392 45.1L1380 42.4L1368 40.2L1356 38.4L1344 37.1L1332 36.3L1320 36.0L1308 36.3L1296 37.1L1284 38.4L1272 40.2L1260 42.4L1248 45.1L1236 48.0L1224 51.2L1212 54.6L1200 58.0L1188 61.4L1176 64.8L1164 68.0L1152 70.9L1140 73.6L1128 75.8L1116 77.6L1104 78.9L1092 79.7L1080 80.0L1068 79.7L1056 78.9L1044 77.6L1032 75.8L1020 73.6L1008 70.9L996 68.0L984 64.8L972 61.4L960 58.0L948 54.6L936 51.2L924 48.0L912 45.1L900 42.4L888 40.2L876 38.4L864 37.1L852 36.3L840 36.0L828 36.3L816 37.1L804 38.4L792 40.2L780 42.4L768 45.1L756 48.0L744 51.2L732 54.6L720 58.0L708 61.4L696 64.8L684 68.0L672 70.9L660 73.6L648 75.8L636 77.6L624 78.9L612 79.7L600 80.0L588 79.7L576 78.9L564 77.6L552 75.8L540 73.6L528 70.9L516 68.0L504 64.8L492 61.4L480 58.0L468 54.6L456 51.2L444 48.0L432 45.1L420 42.4L408 40.2L396 38.4L384 37.1L372 36.3L360 36.0L348 36.3L336 37.1L324 38.4L312 40.2L300 42.4L288 45.1L276 48.0L264 51.2L252 54.6L240 58.0L228 61.4L216 64.8L204 68.0L192 70.9L180 73.6L168 75.8L156 77.6L144 78.9L132 79.7L120 80.0L108 79.7L96 78.9L84 77.6L72 75.8L60 73.6L48 70.9L36 68.0L24 64.8L12 61.4L0 58.0Z"/>
+      </svg>
+      <svg class="hero-surf surf-b" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H2880V65.4L2868 63.7L2856 61.4L2844 58.8L2832 55.9L2820 52.8L2808 49.7L2796 46.6L2784 43.8L2772 41.4L2760 39.4L2748 38.0L2736 37.2L2724 37.0L2712 37.5L2700 38.6L2688 40.3L2676 42.6L2664 45.2L2652 48.1L2640 51.2L2628 54.3L2616 57.4L2604 60.2L2592 62.6L2580 64.6L2568 66.0L2556 66.8L2544 67.0L2532 66.5L2520 65.4L2508 63.7L2496 61.4L2484 58.8L2472 55.9L2460 52.8L2448 49.7L2436 46.6L2424 43.8L2412 41.4L2400 39.4L2388 38.0L2376 37.2L2364 37.0L2352 37.5L2340 38.6L2328 40.3L2316 42.6L2304 45.2L2292 48.1L2280 51.2L2268 54.3L2256 57.4L2244 60.2L2232 62.6L2220 64.6L2208 66.0L2196 66.8L2184 67.0L2172 66.5L2160 65.4L2148 63.7L2136 61.4L2124 58.8L2112 55.9L2100 52.8L2088 49.7L2076 46.6L2064 43.8L2052 41.4L2040 39.4L2028 38.0L2016 37.2L2004 37.0L1992 37.5L1980 38.6L1968 40.3L1956 42.6L1944 45.2L1932 48.1L1920 51.2L1908 54.3L1896 57.4L1884 60.2L1872 62.6L1860 64.6L1848 66.0L1836 66.8L1824 67.0L1812 66.5L1800 65.4L1788 63.7L1776 61.4L1764 58.8L1752 55.9L1740 52.8L1728 49.7L1716 46.6L1704 43.8L1692 41.4L1680 39.4L1668 38.0L1656 37.2L1644 37.0L1632 37.5L1620 38.6L1608 40.3L1596 42.6L1584 45.2L1572 48.1L1560 51.2L1548 54.3L1536 57.4L1524 60.2L1512 62.6L1500 64.6L1488 66.0L1476 66.8L1464 67.0L1452 66.5L1440 65.4L1428 63.7L1416 61.4L1404 58.8L1392 55.9L1380 52.8L1368 49.7L1356 46.6L1344 43.8L1332 41.4L1320 39.4L1308 38.0L1296 37.2L1284 37.0L1272 37.5L1260 38.6L1248 40.3L1236 42.6L1224 45.2L1212 48.1L1200 51.2L1188 54.3L1176 57.4L1164 60.2L1152 62.6L1140 64.6L1128 66.0L1116 66.8L1104 67.0L1092 66.5L1080 65.4L1068 63.7L1056 61.4L1044 58.8L1032 55.9L1020 52.8L1008 49.7L996 46.6L984 43.8L972 41.4L960 39.4L948 38.0L936 37.2L924 37.0L912 37.5L900 38.6L888 40.3L876 42.6L864 45.2L852 48.1L840 51.2L828 54.3L816 57.4L804 60.2L792 62.6L780 64.6L768 66.0L756 66.8L744 67.0L732 66.5L720 65.4L708 63.7L696 61.4L684 58.8L672 55.9L660 52.8L648 49.7L636 46.6L624 43.8L612 41.4L600 39.4L588 38.0L576 37.2L564 37.0L552 37.5L540 38.6L528 40.3L516 42.6L504 45.2L492 48.1L480 51.2L468 54.3L456 57.4L444 60.2L432 62.6L420 64.6L408 66.0L396 66.8L384 67.0L372 66.5L360 65.4L348 63.7L336 61.4L324 58.8L312 55.9L300 52.8L288 49.7L276 46.6L264 43.8L252 41.4L240 39.4L228 38.0L216 37.2L204 37.0L192 37.5L180 38.6L168 40.3L156 42.6L144 45.2L132 48.1L120 51.2L108 54.3L96 57.4L84 60.2L72 62.6L60 64.6L48 66.0L36 66.8L24 67.0L12 66.5L0 65.4Z"/>
       </svg>
       <canvas id="heroSpark" class="hero-spark" aria-hidden="true"></canvas>
     </div>
@@ -693,28 +697,28 @@ body.menu-open{overflow:hidden}
       <div class="stat" data-target="12" data-pct=".92" data-reveal>
         <div class="stat-ring">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52" pathLength="100"/><circle class="fg" cx="60" cy="60" r="52" pathLength="100"/></svg>
-          <div class="stat-v"><span class="stat-v-n">0</span><i>H</i></div>
+          <div class="stat-v"><span class="stat-v-in"><span class="stat-v-n">0</span><i>H</i></span></div>
         </div>
         <p class="stat-label"><small>Sunlight</small>한여름의 가장 긴 햇빛</p>
       </div>
       <div class="stat" data-target="28" data-pct=".78" data-reveal style="--rd:.08s">
         <div class="stat-ring">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52" pathLength="100"/><circle class="fg" cx="60" cy="60" r="52" pathLength="100"/></svg>
-          <div class="stat-v"><span class="stat-v-n">0</span><i>°C</i></div>
+          <div class="stat-v"><span class="stat-v-in"><span class="stat-v-n">0</span><i>°C</i></span></div>
         </div>
         <p class="stat-label"><small>Water</small>풀사이드 물의 온도</p>
       </div>
       <div class="stat" data-target="4200" data-pct=".84" data-reveal style="--rd:.16s">
         <div class="stat-ring">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52" pathLength="100"/><circle class="fg" cx="60" cy="60" r="52" pathLength="100"/></svg>
-          <div class="stat-v"><span class="stat-v-n">0</span></div>
+          <div class="stat-v"><span class="stat-v-in"><span class="stat-v-n">0</span></span></div>
         </div>
         <p class="stat-label"><small>Drops</small>하루 동안 잔에 부딪히는 물방울</p>
       </div>
       <div class="stat" data-target="100" data-pct="1" data-reveal style="--rd:.24s">
         <div class="stat-ring">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52" pathLength="100"/><circle class="fg" cx="60" cy="60" r="52" pathLength="100"/></svg>
-          <div class="stat-v"><span class="stat-v-n">0</span><i>%</i></div>
+          <div class="stat-v"><span class="stat-v-in"><span class="stat-v-n">0</span><i>%</i></span></div>
         </div>
         <p class="stat-label"><small>Clarity</small>여름의 투명도</p>
       </div>
@@ -762,7 +766,7 @@ body.menu-open{overflow:hidden}
     <div class="fluted-block">
       <div class="fluted-head" data-reveal>
         <p class="gl-label gl-label--dark">Fluted Glass · 세로줄 유리</p>
-        <p class="fluted-kicker">Every edge, gently bent.</p>
+        <p class="fluted-kicker">빛의 가장자리가 부드럽게 휘어집니다</p>
       </div>
       <div class="glass-panel glass-panel--fluted" id="flutedPanel" data-reveal>
         <canvas id="flutedCv" class="gl-cv" aria-label="세로 줄무늬 유리 너머로 물속 광선이 굴절되는 캔버스"></canvas>
@@ -897,8 +901,8 @@ body.menu-open{overflow:hidden}
   function fitTitle() {
     if (!heroTitle) return;
     const vw = window.innerWidth, vh = window.innerHeight;
-    const maxW = vw * (vw < 760 ? 0.94 : 0.86);
-    const maxPx = vh * 0.31;
+    const maxW = vw * (vw < 760 ? 0.94 : 0.82);
+    const maxPx = vh * (vw < 760 ? 0.215 : 0.37);
     heroTitle.style.fontSize = '100px';
     const r = document.createRange();
     r.selectNodeContents(heroTitle);
@@ -1144,20 +1148,20 @@ body.menu-open{overflow:hidden}
     '      glow+=env*rp.w*(0.5+0.5*c);',
     '    }',
     '  }',
-    '  vec2 off=-(grad*0.016+rgrad*0.0034)*uAmp;',
+    '  vec2 off=-(grad*0.0048+rgrad*0.0018)*uAmp;',
     '  vec3 col;',
-    '  col.r=texture2D(uTex,baseUv+off*0.90).r;',
+    '  col.r=texture2D(uTex,baseUv+off*0.975).r;',
     '  col.g=texture2D(uTex,baseUv+off*1.00).g;',
-    '  col.b=texture2D(uTex,baseUv+off*1.14).b;',
-    '  float gm=length(grad)*0.13+length(rgrad)*0.045;',
-    '  float sp=smoothstep(0.52,1.25,gm)*uSpark;',
-    '  col+=vec3(1.0,0.99,0.94)*sp*0.40;',
-    '  col+=vec3(0.85,0.97,1.0)*glow*0.30*(0.5+uSpark);',
+    '  col.b=texture2D(uTex,baseUv+off*1.03).b;',
+    '  float gm=length(grad)*0.045+length(rgrad)*0.020;',
+    '  float sp=smoothstep(0.12,0.30,gm)*uSpark;',
+    '  col+=vec3(1.0,0.99,0.94)*sp*0.22;',
+    '  col+=vec3(0.85,0.97,1.0)*glow*0.22*(0.5+uSpark);',
     '  float beamPos=fract(uTime*0.035)*2.4-0.7;',
     '  float bd=(p.x*0.55+p.y)-beamPos;',
-    '  col+=vec3(1.0)*exp(-bd*bd*4.8)*0.09;',
+    '  col+=vec3(1.0)*exp(-bd*bd*4.8)*0.055;',
     '  vec2 tl=(vUv-vec2(0.5,0.94))*vec2(0.9,1.9);',
-    '  col+=vec3(0.85,0.95,1.0)*exp(-dot(tl,tl)*2.4)*0.16;',
+    '  col+=vec3(0.85,0.95,1.0)*exp(-dot(tl,tl)*2.4)*0.10;',
     '  col*=uExp;',
     '  vec3 tcol=col*uTint;',
     '  float lum=dot(tcol,vec3(0.299,0.587,0.114));',
@@ -1311,12 +1315,12 @@ body.menu-open{overflow:hidden}
 
   const MOODS = {
     morning: { name: 'Morning', sub: '아침의 맑은 민트빛', tint: [0.84, 1.02, 1.04], exp: 1.14, sat: 0.92, spark: 0.42, amp: 0.82 },
-    noon:    { name: 'Noon',    sub: '한낮의 투명한 에메랄드 블루', tint: [1.00, 1.03, 1.06], exp: 1.06, sat: 1.16, spark: 1.00, amp: 1.00 },
+    noon:    { name: 'Noon',    sub: '한낮의 투명한 에메랄드 블루', tint: [1.00, 1.02, 1.04], exp: 1.04, sat: 1.10, spark: 1.00, amp: 1.00 },
     golden:  { name: 'Golden',  sub: '오후 늦은 금빛 윤슬', tint: [1.14, 0.94, 0.74], exp: 1.02, sat: 1.08, spark: 0.90, amp: 0.94 },
     deep:    { name: 'Deep',    sub: '깊은 물속의 고요한 블루', tint: [0.52, 0.76, 1.08], exp: 0.84, sat: 1.04, spark: 0.52, amp: 1.38 }
   };
   let moodKey = 'noon';
-  const curMood = { tint: [1, 1.03, 1.06], exp: 1.06, sat: 1.16, spark: 1, amp: 1 };
+  const curMood = { tint: [1, 1.02, 1.04], exp: 1.04, sat: 1.10, spark: 1, amp: 1 };
   const ripBuf6 = new Float32Array(24), ripBuf4 = new Float32Array(16);
   let waveN = 0, lastAuto = 0;
 
@@ -1440,7 +1444,7 @@ body.menu-open{overflow:hidden}
     gl.uniform2f(st.u.uRes, st.w, st.h);
     gl.uniform1f(st.u.uTime, t);
     gl.uniform1f(st.u.uFlutes, st.flutes);
-    gl.uniform1f(st.u.uDistort, 0.95);
+    gl.uniform1f(st.u.uDistort, 1.15);
     gl.uniform2f(st.u.uPointer, st.pointer[0], st.pointer[1]);
     gl.uniform1f(st.u.uCoverX, st.cover[0]);
     gl.uniform1f(st.u.uCoverY, st.cover[1]);
