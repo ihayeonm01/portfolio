@@ -189,13 +189,13 @@ body.menu-open{overflow:hidden}
 .dive{
   position:absolute;inset:0;z-index:8;overflow:visible;
   background:linear-gradient(180deg,#1282B8 0%,#0B5A86 40%,#04293C 100%);
-  transform:translateY(calc((1 - var(--dv,0)) * 104%));
+  transform:translateY(calc((1 - var(--dv,0)) * 112%));
   display:grid;place-items:center;text-align:center;color:#EAF7FF;
   will-change:transform;
 }
 .dive::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(60% 42% at 50% 0%,rgba(190,238,255,.28),rgba(190,238,255,0) 70%);
+  background:radial-gradient(60% 42% at 50% 0%,rgba(190,238,255,.26),rgba(190,238,255,0) 70%),linear-gradient(104deg,transparent 44%,rgba(190,238,255,.055) 47%,transparent 50%,transparent 60%,rgba(190,238,255,.045) 63%,transparent 66%,transparent 78%,rgba(190,238,255,.04) 81%,transparent 84%);
 }
 .dive-wave{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;max-width:none;height:52px;pointer-events:none}
 .dive-wave path{fill:#1282B8;animation:surfMove 18s linear infinite}
@@ -903,7 +903,7 @@ body.menu-open{overflow:hidden}
     if (!heroTitle) return;
     const vw = window.innerWidth, vh = window.innerHeight;
     const small = vw < 760;
-    const maxW = vw * (small ? 0.94 : 0.82);
+    const maxW = vw * (small ? 0.90 : 0.82);
     const maxPx = vh * (small ? 0.22 : 0.31);
     heroTitle.style.fontSize = '100px';
     const r = document.createRange();
@@ -1158,7 +1158,7 @@ body.menu-open{overflow:hidden}
     '      float dist=length(d)+0.0001;',
     '      float front=age*0.55;',
     '      float x=dist-front;',
-    '      float env=exp(-x*x*26.0)*exp(-age*0.85)/(1.0+dist*1.8);',
+    '      float env=exp(-x*x*26.0)*exp(-age*0.62)/(1.0+dist*1.8);',
     '      float ph=x*44.0;',
     '      float s=sin(ph);',
     '      float c=cos(ph);',
@@ -1167,7 +1167,7 @@ body.menu-open{overflow:hidden}
     '      glow+=env*rp.w*(0.5+0.5*c);',
     '    }',
     '  }',
-    '  vec2 off=-(grad*0.0048+rgrad*0.0018)*uAmp;',
+    '  vec2 off=-(grad*0.0048+rgrad*0.0026)*uAmp;',
     '  vec3 col;',
     '  col.r=texture2D(uTex,baseUv+off*0.975).r;',
     '  col.g=texture2D(uTex,baseUv+off*1.00).g;',
@@ -1175,7 +1175,7 @@ body.menu-open{overflow:hidden}
     '  float gm=length(grad)*0.045+length(rgrad)*0.020;',
     '  float sp=smoothstep(0.12,0.30,gm)*uSpark;',
     '  col+=vec3(1.0,0.99,0.94)*sp*0.22;',
-    '  col+=vec3(0.85,0.97,1.0)*glow*0.22*(0.5+uSpark);',
+    '  col+=vec3(0.85,0.97,1.0)*glow*0.28*(0.5+uSpark);',
     '  float beamPos=fract(uTime*0.035)*2.4-0.7;',
     '  float bd=(p.x*0.55+p.y)-beamPos;',
     '  col+=vec3(1.0)*exp(-bd*bd*4.8)*0.055;',
@@ -1295,7 +1295,7 @@ body.menu-open{overflow:hidden}
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       st.texAspect = img.width / img.height;
       st.ready = true;
-      glResizeFlag = true;
+      st.cssW = 0; st.cssH = 0;
     };
     img.src = texUrl;
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); canvas.style.display = 'none'; }, false);
