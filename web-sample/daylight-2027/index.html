@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<title>DAYLIGHT · 여름 물빛 인터랙티브 웹 샘플</title>
-<meta name="description" content="여름 한정 풀 클럽 DAYLIGHT의 인터랙티브 웹 샘플 v3. 시네마틱 3D 에디토리얼 그리드, 플루티드 글라스, 리퀴드 글라스 물결 셰이더로 물빛을 담았습니다.">
+<title>Daylight Pool Club · 해운대 프라이빗 인피니티 풀 클럽</title>
+<meta name="description" content="부산 해운대 달맞이길의 프라이빗 서머 풀 클럽, Daylight Pool Club. 28m 오션뷰 인피니티 풀부터 프라이빗 카바나, 풀사이드 바, 선셋 샴페인 아워와 나이트 풀 DJ 파티까지. 2027 시즌 데이패스·카바나 예약 안내.">
 <link rel="preload" as="image" href="assets/hero-water.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2343C6EE'/%3E%3Cstop offset='1' stop-color='%230B84C6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='43' cy='20' r='7' fill='%23fff' opacity='.95'/%3E%3Cpath d='M8 38c6-4.6 11-4.6 16 0s10 4.6 16 0 10-4.6 16 0' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M8 48c6-4.6 11-4.6 16 0s10 4.6 16 0 10-4.6 16 0' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ============================================================
-   DAYLIGHT v3 — Cinematic 3D · Liquid / Fluted Glass
+   DAYLIGHT POOL CLUB — 2027 Summer Season · Haeundae, Busan
    Act I  Seamless Water Hero
-   Act II Spatial 3D Editorial Grid
-   Act III Ambient Liquid Glass Stage
-   Act IV Kinetic Horizon & Footer
+   Act II Spatial 3D Editorial Grid — Spaces
+   Act III Ambient Liquid Glass Stage — Timetable
+   Act IV Kinetic Horizon & Reservation Footer
    ============================================================ */
 :root{
   --white:#FFFFFF;
@@ -105,6 +105,7 @@ svg{display:block;max-width:100%}
 .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
 .brand-dot{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C8F4FF,var(--aqua) 60%,var(--aqua-deep));box-shadow:0 0 0 4px rgba(53,190,230,.14);flex:0 0 auto}
 .brand-word{font-family:var(--serif);font-size:24px;line-height:1;letter-spacing:.005em}
+.brand-sub{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1;white-space:nowrap;opacity:.62;padding-left:10px;margin-left:1px;border-left:1px solid currentColor;position:relative;top:1px}
 .nav{display:flex;gap:clamp(16px,2.2vw,32px);margin-left:auto;font-size:13.5px;font-weight:600}
 .nav a{position:relative;padding:6px 2px;opacity:.76;transition:opacity .3s}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;border-radius:2px;background:var(--aqua-deep);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
@@ -156,9 +157,19 @@ body.menu-open{overflow:hidden}
   position:absolute;left:50%;top:47%;z-index:3;
   transform:translate(-50%,-50%) scale(calc(1 + var(--hp,0) * .05));
   font-family:var(--serif);font-weight:400;font-size:120px;line-height:.9;
-  letter-spacing:-.012em;white-space:nowrap;color:#05202E;margin:0;
+  letter-spacing:-.012em;white-space:nowrap;color:#05202E;margin:0;text-align:center;
   text-shadow:0 1px 0 rgba(255,255,255,.3),0 16px 46px rgba(226,248,255,.38);
   will-change:transform;
+}
+.a1-badge{
+  display:block;width:max-content;margin:0 auto clamp(10px,1.25vw,18px);
+  padding:8px 13px 7px 17px;border-radius:999px;
+  border:1px solid rgba(5,32,46,.38);background:rgba(255,255,255,.34);
+  -webkit-backdrop-filter:blur(10px) saturate(1.25);backdrop-filter:blur(10px) saturate(1.25);
+  font-family:var(--mono);font-size:clamp(9px,1vw,11.5px);font-weight:500;
+  letter-spacing:.36em;text-transform:uppercase;line-height:1;color:#05202E;
+  text-shadow:none;box-shadow:0 12px 30px -20px rgba(4,36,60,.5);
+  opacity:calc(1 - var(--hp,0) * 2.4);
 }
 .a1-word{display:inline-block}
 .a1-title .ltr{display:inline-block;will-change:transform,opacity}
@@ -198,8 +209,8 @@ body.menu-open{overflow:hidden}
 }
 .a2-card{position:absolute;margin:0;will-change:transform}
 .a2-word{
-  position:absolute;left:29%;top:45%;white-space:nowrap;pointer-events:none;user-select:none;
-  font-family:var(--serif);font-style:italic;font-weight:400;font-size:25vw;line-height:.8;
+  position:absolute;left:27%;top:45%;white-space:nowrap;pointer-events:none;user-select:none;
+  font-family:var(--serif);font-style:italic;font-weight:400;font-size:21vw;line-height:.8;
   letter-spacing:-.02em;color:rgba(8,33,47,.06);will-change:transform;
 }
 .shot{
@@ -217,11 +228,12 @@ body.menu-open{overflow:hidden}
 }
 .c-fluted .shot::after{content:"";position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);pointer-events:none}
 .a2-card figcaption{
-  display:flex;align-items:center;gap:8px;margin-top:9px;
+  display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:1px;margin-top:9px;
   font-family:var(--mono);font-size:10.5px;line-height:1.4;letter-spacing:.13em;text-transform:uppercase;
-  color:rgba(8,33,47,.55);white-space:nowrap;
+  color:rgba(8,33,47,.55);
 }
 .a2-card figcaption b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:14px;letter-spacing:0;text-transform:none;color:rgba(8,33,47,.82)}
+.a2-card figcaption span{flex:0 0 100%;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.005em;line-height:1.45;text-transform:none;color:rgba(8,33,47,.66);white-space:normal}
 .c-pool{left:74%;top:9%;width:17.5vw}
 .c-pool .shot{aspect-ratio:16/9}
 .c-noon{left:33%;top:30%;width:22vw}
@@ -236,9 +248,9 @@ body.menu-open{overflow:hidden}
 .c-glass .shot{aspect-ratio:3/4}
 .c-fluted .gl-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 
-.a2-copy{position:absolute;z-index:6;left:var(--pad);top:14vh;width:min(460px,34vw)}
+.a2-copy{position:absolute;z-index:6;left:var(--pad);top:14vh;width:min(520px,37vw)}
 .a2-h2{
-  font-family:var(--kr-serif);font-weight:600;font-size:clamp(32px,3.9vw,58px);
+  font-family:var(--kr-serif);font-weight:600;font-size:clamp(30px,3.6vw,52px);
   line-height:1.22;letter-spacing:-.035em;color:var(--ink);
 }
 .a2-h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--teal);letter-spacing:0;padding-right:.06em}
@@ -289,7 +301,7 @@ body.menu-open{overflow:hidden}
 }
 .gc-h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:#0A5F88;letter-spacing:0;padding-right:.06em}
 .gc-desc{margin-top:16px;max-width:520px;font-size:14.5px;line-height:1.72;color:rgba(8,33,47,.76)}
-.gc-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-top:clamp(20px,2.8vw,36px);padding-top:clamp(16px,2.2vw,26px);border-top:1px solid rgba(8,33,47,.14)}
+.gc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;row-gap:14px;margin-top:clamp(20px,2.8vw,34px);padding-top:clamp(16px,2.2vw,24px);border-top:1px solid rgba(8,33,47,.14)}
 .moods{display:flex;flex-wrap:wrap;gap:8px}
 .mood{
   display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
@@ -304,17 +316,33 @@ body.menu-open{overflow:hidden}
 .mood[data-mood="golden"] i{background:#EFA34E}
 .mood[data-mood="deep"] i{background:#1A5C96}
 .mood[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F2FBFF}
-.gc-read{display:flex;align-items:center;gap:22px;flex:0 0 auto}
-.gc-mood{display:flex;flex-direction:column;line-height:1.25}
-.gc-mood b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:25px;letter-spacing:.005em;color:var(--ink)}
-.gc-mood span{font-size:11.5px;letter-spacing:.01em;color:rgba(8,33,47,.66);margin-top:2px}
-.gc-waves{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(8,33,47,.62);white-space:nowrap}
-.gc-waves b{display:inline-block;margin-left:4px;font-size:15px;letter-spacing:0;color:var(--ink);transition:transform .25s var(--ease)}
-.gc-waves b.bump{transform:scale(1.28)}
+.gc-bar-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(8,33,47,.52);white-space:nowrap}
+.gc-panel{
+  margin-top:16px;padding:clamp(14px,1.8vw,20px) clamp(14px,1.9vw,22px);border-radius:18px;
+  background:rgba(255,255,255,.44);border:1px solid rgba(255,255,255,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+.gc-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.gc-mood{display:flex;align-items:baseline;gap:10px;line-height:1.2;margin:0}
+.gc-mood b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:27px;letter-spacing:.005em;color:var(--ink)}
+.gc-mood span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:rgba(8,33,47,.68);white-space:nowrap}
+.gc-status{display:inline-flex;align-items:center;gap:7px;margin:0;padding:6px 11px;border-radius:999px;background:rgba(18,161,80,.1);border:1px solid rgba(18,161,80,.28);font-size:11px;font-weight:700;letter-spacing:.02em;color:#0C7A40;white-space:nowrap}
+.gc-status i{display:block;width:7px;height:7px;border-radius:50%;background:#12A150;box-shadow:0 0 0 0 rgba(18,161,80,.45);animation:pulseDot2 2.2s ease-out infinite}
+@keyframes pulseDot2{0%{box-shadow:0 0 0 0 rgba(18,161,80,.45)}70%{box-shadow:0 0 0 7px rgba(18,161,80,0)}100%{box-shadow:0 0 0 0 rgba(18,161,80,0)}}
+.gc-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;margin:12px 0 0}
+.gc-info > div{min-width:0;padding-top:10px;border-top:1px solid rgba(8,33,47,.12)}
+.gc-info dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(8,33,47,.52);margin-bottom:3px}
+.gc-info dd{margin:0;font-size:13.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
+.gc-cta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.gc-cta{padding:12px 20px;border-radius:999px;background:var(--ink);color:#F2FBFF;font-size:13.5px;font-weight:700;letter-spacing:.01em;line-height:1;white-space:nowrap;box-shadow:0 16px 30px -18px rgba(8,33,47,.55);transition:background .3s var(--ease),transform .3s var(--ease)}
+.gc-cta:hover{background:var(--teal);transform:translateY(-1px)}
+.gc-cta svg{width:15px;height:15px;vertical-align:-2px}
+.gc-cta-note{margin:0;font-size:11.5px;line-height:1.45;color:rgba(8,33,47,.62)}
+.gc-cta-note b{font-family:var(--mono);font-weight:600;color:var(--ink)}
 .a3-note{
   margin-top:16px;text-align:center;
   font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(8,33,47,.62);
+  color:rgba(234,246,252,.84);text-shadow:0 1px 16px rgba(4,36,60,.45);
 }
 
 /* ============================================================
@@ -353,7 +381,9 @@ body.menu-open{overflow:hidden}
 .foot-cta{width:min(var(--wrap),100% - var(--pad)*2);margin-inline:auto;padding:14vh 0 8vh}
 .foot-h2{font-family:var(--kr-serif);font-weight:600;font-size:clamp(34px,4.6vw,68px);line-height:1.2;letter-spacing:-.035em}
 .foot-h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:#9ADFF2;letter-spacing:0;padding-right:.06em}
-.foot-sub{margin-top:22px;max-width:540px;font-size:14.5px;line-height:1.75;color:rgba(234,246,252,.8)}
+.foot-sub{margin-top:22px;max-width:560px;font-size:14.5px;line-height:1.75;color:rgba(234,246,252,.8)}
+.foot-sub b{color:#EAF6FC;font-weight:600}
+.foot-sub span{display:block}
 .foot-btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
 .foot-haze{height:26vh;display:flex;align-items:flex-start;justify-content:center;padding-top:3vh}
 .foot-haze p{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(234,246,252,.82)}
@@ -371,6 +401,71 @@ body.menu-open{overflow:hidden}
 }
 .foot-note b{color:var(--ink-2);font-weight:600;margin-right:6px}
 .foot-note p{max-width:640px}
+.foot-note .foot-disc{flex:0 0 100%;max-width:none;font-size:11px;line-height:1.6;letter-spacing:.005em;color:rgba(94,123,140,.9);margin-top:-4px}
+
+/* ============================================================
+   RESERVATION MODAL
+   ============================================================ */
+.rv{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px var(--pad);
+  visibility:hidden;opacity:0;transition:opacity .35s var(--ease),visibility .35s}
+.rv.open{visibility:visible;opacity:1}
+.rv-backdrop{position:absolute;inset:0;background:rgba(4,30,50,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rv-sheet{position:relative;width:min(580px,100%);max-height:min(92svh,820px);overflow-y:auto;overscroll-behavior:contain;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F4FBFC 100%);color:var(--ink);border-radius:28px;
+  padding:clamp(22px,3.2vw,38px);box-shadow:0 50px 120px -40px rgba(2,26,44,.65),inset 0 1px 0 #fff;
+  transform:translateY(18px) scale(.985);transition:transform .4s var(--ease)}
+.rv.open .rv-sheet{transform:none}
+.rv-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(8,33,47,.18);
+  display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.7);transition:background .3s,border-color .3s}
+.rv-close:hover{background:#fff;border-color:rgba(8,33,47,.4)}
+.rv-close svg{width:17px;height:17px}
+.rv-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rv-kicker span{color:var(--ink);font-weight:600}
+.rv-kicker i{display:block;width:22px;height:1px;background:currentColor;opacity:.5}
+.rv-h2{font-family:var(--kr-serif);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.03em;color:var(--ink);padding-right:36px}
+.rv-lead{margin-top:10px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+[hidden]{display:none!important}
+.rv-view{display:flex;flex-direction:column;gap:12px}
+.rv-view .rv-kicker{margin-bottom:0}
+.rv-view .rv-lead{margin-top:-4px}
+.rv-slot{margin:0;display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:8px 12px;border-radius:10px;background:rgba(53,190,230,.12);border:1px solid rgba(53,190,230,.28);font-size:12px;font-weight:600;line-height:1.45;color:var(--teal)}
+.rv-form{margin-top:6px;display:flex;flex-direction:column;gap:16px}
+.rv-field{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:7px}
+.rv-field legend,.rv-label{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0}
+.rv-types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rv-type{position:relative;display:block;cursor:pointer}
+.rv-type input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rv-type-body{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px 13px;border-radius:14px;border:1px solid rgba(8,33,47,.16);background:#fff;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.rv-type:hover .rv-type-body{transform:translateY(-1px);border-color:rgba(11,132,198,.45)}
+.rv-type-body b{font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.rv-type-body em{font-style:normal;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:0;color:var(--teal)}
+.rv-type-body small{font-size:10.5px;letter-spacing:.01em;color:rgba(8,33,47,.55)}
+.rv-type input:checked + .rv-type-body{background:var(--ink);border-color:var(--ink);color:#F2FBFF;box-shadow:0 16px 30px -20px rgba(8,33,47,.6)}
+.rv-type input:checked + .rv-type-body em{color:#8FDDF3}
+.rv-type input:checked + .rv-type-body small{color:rgba(234,246,252,.66)}
+.rv-type input:focus-visible + .rv-type-body{outline:2px solid var(--aqua-deep);outline-offset:2px}
+.rv-row{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px}
+.rv-row input[type="date"],.rv-row select{width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(8,33,47,.18);background:#fff;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);color-scheme:light}
+.rv-row input[type="date"]:focus-visible,.rv-row select:focus-visible{outline:2px solid var(--aqua-deep);outline-offset:1px}
+.rv-row select:disabled{opacity:.6;background:#F1F6F8}
+.rv-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--teal)}
+.rv-summary{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(53,190,230,.1);border:1px solid rgba(53,190,230,.22)}
+.rv-summary span{font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--ink-2)}
+.rv-summary b{font-family:var(--mono);font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.rv-msg{margin:0;font-size:12px;color:#B4452F;font-weight:600}
+.rv-submit{width:100%;padding:15px 24px;border-radius:14px;background:var(--ink);color:#F2FBFF;font-size:14.5px;font-weight:700;transition:background .3s,transform .3s var(--ease)}
+.rv-submit:hover{background:var(--teal);transform:translateY(-1px)}
+.rv-done{margin-top:6px}
+.rv-receipt{margin:6px 0 0;border-top:1px solid rgba(8,33,47,.12)}
+.rv-receipt div{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid rgba(8,33,47,.09);font-size:13px}
+.rv-receipt dt{color:var(--muted);font-weight:500}
+.rv-receipt dd{margin:0;font-weight:600;color:var(--ink);text-align:right}
+.rv-contact{margin:0;font-size:12.5px;color:var(--ink-2)}
+.rv-contact a{color:var(--teal);font-weight:600;border-bottom:1px solid currentColor}
+.rv-done .rv-submit{margin-top:6px}
+.rv-linkbtn{display:block;width:100%;margin-top:0;padding:10px;font-size:12.5px;font-weight:600;color:var(--muted);text-align:center}
+.rv-linkbtn:hover{color:var(--ink)}
+body.rv-open{overflow:hidden}
 
 /* ============================================================
    RESPONSIVE
@@ -381,31 +476,31 @@ body.menu-open{overflow:hidden}
 @media (max-width:860px){
   .nav,.hdr-mail{display:none}
   .menu-btn{display:flex}
+  .brand-sub{font-size:8px;letter-spacing:.16em;padding-left:8px}
 
   .a1{height:200vh}
   .a1-top{top:74px;font-size:9.5px;letter-spacing:.16em}
   .a1-top span:last-child{display:none}
   .a1-bottom{bottom:20px;align-items:flex-end;gap:12px}
-  .a1-lead{font-size:12px;line-height:1.55;max-width:200px}
-  .a1-cue{font-size:9.5px;letter-spacing:.16em;gap:7px}
-  .a1-cue i{width:18px}
+  .a1-lead{font-size:12px;line-height:1.55;max-width:188px}
+  .a1-cue{font-size:9.5px;letter-spacing:.13em;gap:7px}
+  .a1-cue i{width:16px}
 
   .a2{height:300vh}
   .a2-copy{top:9vh;left:var(--pad);width:calc(100% - var(--pad)*2)}
   .a2-h2{font-size:clamp(25px,7.4vw,38px)}
   .a2-lead{margin-top:12px;font-size:12.5px;line-height:1.6;max-width:320px}
   .a2-rail{display:none}
-  .a2-word{left:-6%;top:40%;font-size:46vw}
+  .a2-word{left:-6%;top:40%;font-size:30vw}
   .c-pool{display:none}
   .c-fluted{left:26%;top:35%;width:48vw}
   .c-noon{left:2%;top:29%;width:30vw}
   .c-caustic{left:71%;top:29.5%;width:22vw}
   .c-surface{left:55%;top:68.5%;width:40vw}
   .c-glass{left:4%;top:67%;width:24vw}
-  .a2-card figcaption{font-size:8.5px;letter-spacing:.1em;margin-top:6px;gap:5px}
-  .a2-card figcaption b{font-size:11px}
-  .a2-card:not(.c-fluted) figcaption{display:none}
-  .c-pool figcaption{display:none}
+  .a2-card figcaption{display:flex;font-size:8px;letter-spacing:.07em;margin-top:5px;column-gap:4px;row-gap:0}
+  .a2-card figcaption b{font-size:10px}
+  .a2-card figcaption span{font-size:8.5px;line-height:1.35;letter-spacing:-.01em}
   .shot-tag{left:7px;top:7px;padding:4px 8px;font-size:8px;letter-spacing:.12em}
 
   .a3{height:165vh}
@@ -417,15 +512,25 @@ body.menu-open{overflow:hidden}
   .gc-hint{font-size:10.5px;padding:6px 10px}
   .gc-h2{font-size:clamp(25px,7.2vw,36px)}
   .gc-desc{margin-top:12px;font-size:12.5px;line-height:1.62}
-  .gc-bar{flex-direction:column;align-items:stretch;gap:16px;margin-top:18px;padding-top:16px}
+  .gc-bar{flex-direction:column;align-items:flex-start;gap:14px;margin-top:18px;padding-top:16px}
+  .gc-bar-note{display:none}
   .moods{gap:5px}
   .mood{padding:8px 10px;font-size:11.5px;gap:5px}
   .mood i{width:6.5px;height:6.5px}
-  .gc-read{justify-content:space-between;gap:14px}
-  .gc-mood b{font-size:21px}
-  .gc-mood span{font-size:10.5px}
-  .gc-waves{font-size:10px}
-  .a3-note{font-size:9.5px;letter-spacing:.18em;margin-top:12px}
+  .gc-panel{margin-top:14px;padding:14px 14px 16px;border-radius:16px}
+  .gc-panel-head{gap:8px}
+  .gc-mood b{font-size:22px}
+  .gc-mood span{font-size:11px}
+  .gc-status{font-size:10.5px;padding:5px 9px}
+  .gc-info{grid-template-columns:1fr;gap:0;margin-top:8px}
+  .gc-info > div{padding:9px 0;border-top:1px solid rgba(8,33,47,.1);display:grid;grid-template-columns:84px 1fr;column-gap:10px;align-items:start}
+  .gc-info > div:first-child{border-top:0}
+  .gc-info dt{margin:2px 0 0;font-size:8.5px;letter-spacing:.1em}
+  .gc-info dd{font-size:12px;line-height:1.5}
+  .gc-cta-row{margin-top:12px;gap:10px}
+  .gc-cta{display:flex;width:100%;padding:13px 16px;font-size:13px}
+  .gc-cta-note{width:100%;text-align:center;font-size:10.5px}
+  .a3-note{font-size:9px;letter-spacing:.08em;line-height:1.5;margin-top:12px}
 
   .a4{padding-top:12vh}
   .a4-band{margin-top:6vh}
@@ -442,6 +547,14 @@ body.menu-open{overflow:hidden}
   .foot-grid{grid-template-columns:1fr 1fr;gap:26px 20px;padding-bottom:5vh}
   .foot-brand{grid-column:1/-1}
   .foot-note{flex-direction:column;gap:10px;padding:18px 0 26px}
+
+  .rv{align-items:flex-end;padding:0}
+  .rv-sheet{width:100%;max-height:90svh;border-radius:24px 24px 0 0;padding:24px 20px 30px;transform:translateY(40px)}
+  .rv-types{grid-template-columns:1fr}
+  .rv-type-body{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap;padding:12px 14px}
+  .rv-type-body small{margin-left:auto}
+  .rv-row{grid-template-columns:1fr 1fr}
+  .rv-field--date{grid-column:1/-1}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -455,17 +568,19 @@ body.menu-open{overflow:hidden}
 
 <!-- ============ HEADER ============ -->
 <header class="hdr" id="hdr">
-  <a class="brand" href="#act1" aria-label="DAYLIGHT 맨 위로">
+  <a class="brand" href="#act1" aria-label="Daylight Pool Club 맨 위로">
     <span class="brand-dot" aria-hidden="true"></span>
     <span class="brand-word">Daylight</span>
+    <span class="brand-sub">Pool Club</span>
   </a>
   <nav class="nav" aria-label="주요 섹션">
-    <a href="#act2">Depth</a>
-    <a href="#act3">Liquid</a>
-    <a href="#act4">Horizon</a>
+    <a href="#act2">Spaces</a>
+    <a href="#act3">Timetable</a>
+    <a href="#contact">Reserve</a>
+    <a href="#info">Info</a>
   </nav>
   <span class="hdr-season">2027 Summer</span>
-  <a class="hdr-mail" href="#contact">Contact</a>
+  <a class="hdr-mail" href="mailto:hello@daylightpool.kr">hello@daylightpool.kr</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
   </button>
@@ -476,205 +591,298 @@ body.menu-open{overflow:hidden}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
   <p class="mnav-kicker">Menu · 2027 Summer</p>
-  <a class="mlink" href="#act1"><span>I</span> Water</a>
-  <a class="mlink" href="#act2"><span>II</span> Depth</a>
-  <a class="mlink" href="#act3"><span>III</span> Liquid</a>
-  <a class="mlink" href="#act4"><span>IV</span> Horizon</a>
-  <a class="mlink" href="#contact"><span>V</span> Contact</a>
+  <a class="mlink" href="#act1"><span>01</span> Daylight</a>
+  <a class="mlink" href="#act2"><span>02</span> Spaces</a>
+  <a class="mlink" href="#act3"><span>03</span> Timetable</a>
+  <a class="mlink" href="#contact"><span>04</span> Reserve</a>
+  <a class="mlink" href="#info"><span>05</span> Info</a>
   <div class="mnav-foot">
-    <a class="btn btn-light" href="mailto:hello@daylight.club">hello@daylight.club</a>
-    <span class="mnav-mail">© 2026 Daylight · Busan</span>
+    <a class="btn btn-light" href="mailto:hello@daylightpool.kr">hello@daylightpool.kr</a>
+    <span class="mnav-mail">© 2027 Daylight Pool Club · Haeundae, Busan</span>
   </div>
 </div>
 
 <main id="top">
 
-<!-- ============ ACT I · SEAMLESS WATER HERO ============ -->
-<section class="a1" id="act1" aria-label="Act I · Seamless Water Hero">
+<!-- ============ ACT I · HERO ============ -->
+<section class="a1" id="act1" aria-label="Daylight Pool Club">
   <div class="a1-stage" id="a1Stage">
     <canvas id="heroCv" class="a1-cv" aria-hidden="true"></canvas>
 
     <div class="a1-top" id="a1Top">
-      <span>2027 Summer Season</span>
-      <span>Pavilion for Water &amp; Light · Busan</span>
+      <span>2027 SUMMER SEASON · HAEUNDAE, BUSAN</span>
+      <span>PRIVATE INFINITY POOL CLUB</span>
     </div>
 
-    <h1 class="a1-title" id="a1Title" aria-label="Daylight"><span class="a1-word" id="a1Word" aria-hidden="true">Daylight</span></h1>
+    <h1 class="a1-title" id="a1Title" aria-label="Daylight Pool Club"><span class="a1-badge" aria-hidden="true">Pool Club</span><span class="a1-word" id="a1Word" aria-hidden="true">Daylight</span></h1>
 
     <div class="a1-bottom" id="a1Bottom">
-      <p class="a1-lead">여름의 빛이 물 위를 가로지르는 순간, 하루의 속도가 느려집니다.</p>
-      <p class="a1-cue" aria-hidden="true"><i></i>Scroll to drift</p>
+      <p class="a1-lead">해운대 수평선을 마주한 프라이빗 인피니티 풀 클럽. 낮의 햇살부터 밤의 풀 파티까지, 여름 하루를 온전히 비워 두는 공간.</p>
+      <p class="a1-cue" aria-hidden="true"><i></i>Scroll to dive in</p>
     </div>
   </div>
 </section>
 
-<!-- ============ ACT II · SPATIAL 3D EDITORIAL GRID ============ -->
-<section class="a2" id="act2" aria-label="Act II · Spatial 3D Editorial Grid">
+<!-- ============ ACT II · SPATIAL 3D EDITORIAL GRID (SPACES) ============ -->
+<section class="a2" id="act2" aria-label="Daylight Pool Club 공간과 시설">
   <div class="a2-stage" id="a2Stage">
     <div class="a2-rig" id="a2Rig">
-      <div class="a2-word" data-card="word" aria-hidden="true">Depth</div>
+      <div class="a2-word" data-card="word" aria-hidden="true">Pool Club</div>
 
       <figure class="a2-card c-pool" data-card="pool">
-        <div class="shot"><img src="assets/gal-poolside.webp" alt="하얀 건물 옆 수영장이 놓인 풀사이드" loading="lazy" decoding="async"></div>
-        <figcaption><b>i</b>Poolside · 14:10</figcaption>
+        <div class="shot"><img src="assets/scene-surface.webp" alt="오후 햇살이 반짝이는 선 데크 앞 수면" loading="lazy" decoding="async"></div>
+        <figcaption><b>04</b>Sun Deck<span>오후의 윤슬 태닝 라운지</span></figcaption>
       </figure>
 
       <figure class="a2-card c-noon" data-card="noon">
-        <div class="shot"><img src="assets/gal-noon.webp" alt="에메랄드빛 수면의 물결 무늬" loading="lazy" decoding="async"></div>
-        <figcaption><b>ii</b>Emerald surface · 12:32</figcaption>
+        <div class="shot"><img src="assets/gal-noon.webp" alt="에메랄드빛으로 빛나는 28m 인피니티 풀 수면" loading="lazy" decoding="async"></div>
+        <figcaption><b>01</b>Infinity Pool<span>28m 해운대 오션뷰 메인 풀</span></figcaption>
       </figure>
 
       <figure class="a2-card c-fluted" data-card="fluted">
         <div class="shot">
-          <canvas id="flutedCv" class="gl-cv" aria-label="세로 플루티드 유리 너머로 물속 빛줄기가 굴절되는 캔버스"></canvas>
-          <span class="shot-tag">Fluted Glass</span>
+          <canvas id="flutedCv" class="gl-cv" aria-label="수중 조명이 빛나는 나이트 스윔 무드"></canvas>
+          <span class="shot-tag">Night Swim</span>
         </div>
-        <figcaption><b>iii</b>Sun shaft · WebGL</figcaption>
+        <figcaption><b>05</b>Night Swim<span>수중 조명 &amp; 라운지 사운드</span></figcaption>
       </figure>
 
       <figure class="a2-card c-surface" data-card="surface">
-        <div class="shot"><img src="assets/scene-surface.webp" alt="햇빛이 반짝이는 수면" loading="lazy" decoding="async"></div>
-        <figcaption><b>iv</b>Shimmer · 13:05</figcaption>
+        <div class="shot"><img src="assets/gal-poolside.webp" alt="선베드와 파라솔이 놓인 프라이빗 카바나 구역" loading="lazy" decoding="async"></div>
+        <figcaption><b>02</b>Private Cabana<span>4인 전용 데이베드 &amp; 웰컴 타월</span></figcaption>
       </figure>
 
       <figure class="a2-card c-caustic" data-card="caustic">
-        <div class="shot"><img src="assets/gal-caustic.webp" alt="흰 벽에 비친 물빛 무늬" loading="lazy" decoding="async"></div>
-        <figcaption><b>v</b>Caustic on plaster</figcaption>
+        <div class="shot"><img src="assets/gal-caustic.webp" alt="화이트 벽에 비친 물빛, 체인징 스위트 샤워룸" loading="lazy" decoding="async"></div>
+        <figcaption><b>06</b>Changing Suite<span>어메니티 &amp; 프리미엄 샤워룸</span></figcaption>
       </figure>
 
       <figure class="a2-card c-glass" data-card="glass">
-        <div class="shot"><img src="assets/gal-glass.webp" alt="햇빛 아래 얼음물 유리컵" loading="lazy" decoding="async"></div>
-        <figcaption><b>vi</b>Cold glass · 15:40</figcaption>
+        <div class="shot"><img src="assets/gal-glass.webp" alt="스톤 테이블 위 얼음 든 글라스, 풀 바" loading="lazy" decoding="async"></div>
+        <figcaption><b>03</b>Pool Bar<span>시그니처 시트러스 하이볼 &amp; 브런치</span></figcaption>
       </figure>
     </div>
 
     <div class="a2-copy">
-      <p class="kicker" data-reveal><span>Act II</span><i></i>Spatial Depth</p>
-      <h2 class="a2-h2" data-reveal style="--rd:.08s">빛은 평면이 아니라<br><em>공간</em>에 머뭅니다</h2>
-      <p class="a2-lead" data-reveal style="--rd:.16s">스크롤에 따라 사진들이 서로 다른 깊이와 기울기로 교차합니다. 가장 앞의 한 컷은 세로 플루티드 유리 너머로 빛줄기가 실시간 굴절됩니다.</p>
+      <p class="kicker" data-reveal><span>Spaces</span><i></i>Daylight Pool Club</p>
+      <h2 class="a2-h2" data-reveal style="--rd:.08s">물 위에서 보내는<br><em>네 가지</em> 여름의 장면</h2>
+      <p class="a2-lead" data-reveal style="--rd:.16s">28m 오션뷰 인피니티 풀부터 프라이빗 카바나, 풀사이드 바까지. 입장하는 순간부터 해 질 녘까지 머무르기 좋은 공간을 모았습니다.</p>
     </div>
 
     <div class="a2-rail" aria-hidden="true">
-      <span>II</span><i><b id="a2Bar"></b></i><span>IV</span>
+      <span>01</span><i><b id="a2Bar"></b></i><span>06</span>
     </div>
   </div>
 </section>
 
-<!-- ============ ACT III · AMBIENT LIQUID GLASS STAGE ============ -->
-<section class="a3" id="act3" aria-label="Act III · Ambient Liquid Glass Stage">
+<!-- ============ ACT III · AMBIENT LIQUID GLASS STAGE (TIMETABLE) ============ -->
+<section class="a3" id="act3" aria-label="시간대별 풀클럽 타임테이블">
   <div class="a3-stage" id="a3Stage">
     <canvas id="liquidCv" class="a3-cv" aria-hidden="true"></canvas>
     <div class="a3-wrap">
       <div class="glass-card" id="glassCard" data-reveal>
         <div class="gc-head">
-          <p class="gc-kicker"><span>Act III</span><i></i>Ambient Liquid Glass</p>
-          <p class="gc-hint"><span class="gc-hint-dot" aria-hidden="true"></span>탭 · 드래그로 파동 만들기</p>
+          <p class="gc-kicker"><span>Day to Night</span><i></i>Timetable</p>
+          <p class="gc-hint"><span class="gc-hint-dot" aria-hidden="true"></span>운영시간 · 매일 10:00 – 23:00</p>
         </div>
-        <h2 class="gc-h2">물결 위에 <em>떠 있는</em><br>유리 한 장</h2>
-        <p class="gc-desc">시간대 무드를 골라 물빛을 바꾸고, 화면 어디든 눌러 보세요. 파동이 퍼지며 유리 카드 너머 풍경까지 함께 굴절됩니다.</p>
+        <h2 class="gc-h2">시간이 흐를수록<br>달라지는 <em>풀의 온도</em></h2>
+        <p class="gc-desc">오전의 고요한 수영부터 해 질 녘 샴페인 아워, 밤의 DJ 셋까지. 원하는 시간대의 무드를 눌러 확인해 보세요.</p>
         <div class="gc-bar">
-          <div class="moods" role="group" aria-label="시간대 무드">
+          <div class="moods" role="group" aria-label="시간대별 프로그램">
             <button class="mood" type="button" data-mood="morning" aria-pressed="false"><i aria-hidden="true"></i>Morning</button>
             <button class="mood" type="button" data-mood="noon" aria-pressed="true"><i aria-hidden="true"></i>Noon</button>
             <button class="mood" type="button" data-mood="golden" aria-pressed="false"><i aria-hidden="true"></i>Golden</button>
             <button class="mood" type="button" data-mood="deep" aria-pressed="false"><i aria-hidden="true"></i>Deep</button>
           </div>
-          <div class="gc-read">
-            <p class="gc-mood"><b id="moodName">Noon</b><span id="moodSub">한낮의 투명한 에메랄드 블루</span></p>
-            <p class="gc-waves">파동 <b id="waveCount">0</b></p>
+          <span class="gc-bar-note">시간대 선택 · 4 Programs</span>
+        </div>
+        <div class="gc-panel" aria-live="polite">
+          <div class="gc-panel-head">
+            <p class="gc-mood"><b id="moodName">Noon</b><span id="moodTime">12:30 – 16:30</span></p>
+            <p class="gc-status"><i aria-hidden="true"></i><span id="moodStatus">예약 가능</span></p>
+          </div>
+          <dl class="gc-info">
+            <div><dt>Program</dt><dd id="moodProgram">선 데크 &amp; 시트러스 바</dd></div>
+            <div><dt>Menu · Benefit</dt><dd id="moodPerk">시그니처 유자 하이볼 18,000원 · 칠아웃 라운지 음악</dd></div>
+            <div><dt>Rate · Status</dt><dd id="moodRate">평일 데이패스 65,000원 · 카바나 잔여 2석</dd></div>
+          </dl>
+          <div class="gc-cta-row">
+            <button class="btn gc-cta" id="moodReserve" type="button">이 시간대로 바로 예약하기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="gc-cta-note">예약 창에서 <b id="moodSlotLabel">12:30</b> 도착 시간이 자동 선택됩니다</p>
           </div>
         </div>
       </div>
-      <p class="a3-note">Sound off · Visual only</p>
+      <p class="a3-note">입장 안내 · 데이패스·카바나 예약제 · 시즌패스 회원 우선 입장</p>
     </div>
   </div>
 </section>
 
 <!-- ============ ACT IV · KINETIC HORIZON ============ -->
-<section class="a4" id="act4" data-dark aria-label="Act IV · Kinetic Horizon">
-  <p class="kicker kicker--light" data-reveal><span>Act IV</span><i></i>Kinetic Horizon</p>
+<section class="a4" id="act4" data-dark aria-label="Daylight Pool Club · 2027 Season">
+  <p class="kicker kicker--light" data-reveal><span>Daylight</span><i></i>Pool Club · 2027 Season</p>
 
   <div class="kin" aria-hidden="true">
     <div class="kin-row kin-row--1" data-dir="-1" data-speed="44">
-      <div class="kin-track"><div class="kin-group"><span>Daylight</span><i>·</i><span class="it">Summer 2027</span><i>·</i><span>Where light meets water</span><i>·</i></div></div>
+      <div class="kin-track"><div class="kin-group"><span>DAYLIGHT POOL CLUB</span><i>·</i><span class="it">HAEUNDAE</span><i>·</i><span>INFINITY POOL</span><i>·</i><span>PRIVATE CABANA</span><i>·</i><span class="it">SUNSET DJ</span><i>·</i></div></div>
     </div>
     <div class="kin-row kin-row--2" data-dir="1" data-speed="62">
-      <div class="kin-track"><div class="kin-group"><span>빛이 수면에 닿는 자리</span><i>·</i><span>Surface</span><i>·</i><span>Shimmer</span><i>·</i><span>Tide</span><i>·</i></div></div>
+      <div class="kin-track"><div class="kin-group"><span>해운대 수평선 위의 여름</span><i>·</i><span>28m 인피니티 풀</span><i>·</i><span>프라이빗 카바나</span><i>·</i><span>선셋 어쿠스틱 &amp; 샴페인 아워</span><i>·</i><span>나이트 풀 DJ 파티</span><i>·</i></div></div>
     </div>
     <div class="kin-row kin-row--3" data-dir="-1" data-speed="34">
-      <div class="kin-track"><div class="kin-group"><span class="it">Golden hour at the water's edge</span><i>·</i><span class="kr">수면 위의 황금빛</span><i>·</i></div></div>
+      <div class="kin-track"><div class="kin-group"><span class="it">Daylight Pool Club · Haeundae, Busan</span><i>·</i><span class="kr">여름 하루를 온전히 비워 두는 곳</span><i>·</i></div></div>
     </div>
   </div>
 
   <div class="a4-band" data-reveal>
-    <div class="a4-shot"><img src="assets/scene-surface.webp" alt="햇빛이 반짝이는 수면 파노라마" loading="lazy" decoding="async"></div>
+    <div class="a4-shot"><img src="assets/scene-afterglow.webp" alt="해 질 녘 해운대 수면 위로 퍼지는 황금빛 윤슬" loading="lazy" decoding="async"></div>
     <div class="a4-meta">
-      <span>Horizon study · Surface</span>
-      <span>N 35.17° · E 129.16° · 05:42</span>
+      <span>Sunset hour · Haeundae</span>
+      <span>N 35.16° · E 129.17° · 19:12</span>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ============ FOOTER ============ -->
+<!-- ============ FOOTER · RESERVATION ============ -->
 <footer class="foot" id="contact">
   <div class="foot-deep" data-dark>
     <div class="foot-cta">
-      <p class="kicker kicker--light" data-reveal><span>Act V</span><i></i>Contact</p>
-      <h2 class="foot-h2" data-reveal style="--rd:.08s">다음 여름의 <em>빛</em>을<br>함께 만들까요</h2>
-      <p class="foot-sub" data-reveal style="--rd:.16s">실사 무드 비주얼, 스크롤 모션, WebGL 글라스 굴절이 들어간 브랜드 페이지를 이 샘플과 같은 구조로 제작합니다. 가상 브랜드 문의는 아래 메일로 이어집니다.</p>
+      <p class="kicker kicker--light" data-reveal><span>Reservation</span><i></i>2027 Season</p>
+      <h2 class="foot-h2" data-reveal style="--rd:.08s">이번 여름,<br><em>수면 위 하루</em>를 예약하세요</h2>
+      <p class="foot-sub" data-reveal style="--rd:.16s"><span>평일 데이패스 <b>65,000원</b> · 주말 <b>85,000원</b> · 프라이빗 카바나(4인) <b>240,000원~</b></span><span>매일 10:00–23:00 · 부산 해운대구 달맞이길 일대</span></p>
       <div class="foot-btns" data-reveal style="--rd:.24s">
-        <a class="btn btn-light" href="mailto:hello@daylight.club">hello@daylight.club
+        <button class="btn btn-light" id="openReserve" type="button" aria-haspopup="dialog" aria-controls="reserveModal">데이패스 · 카바나 예약 문의
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        </button>
         <button class="btn btn-ghost" id="toTop" type="button">처음부터 다시 보기</button>
       </div>
     </div>
-    <div class="foot-haze" aria-hidden="true"><p>See you at the surface · 2027</p></div>
+    <div class="foot-haze" aria-hidden="true"><p>Daylight Pool Club · Haeundae · 2027</p></div>
   </div>
 
-  <div class="foot-base">
+  <div class="foot-base" id="info">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#act1" aria-label="DAYLIGHT 맨 위로">
+        <a class="brand" href="#act1" aria-label="Daylight Pool Club 맨 위로">
           <span class="brand-dot" aria-hidden="true"></span>
           <span class="brand-word">Daylight</span>
+          <span class="brand-sub">Pool Club</span>
         </a>
-        <p>여름 동안만 문을 여는 가상의 풀 클럽. 맑은 물빛과 윤슬을 테마로 한 인터랙티브 웹 샘플입니다.</p>
+        <p>해운대 수평선을 마주한 프라이빗 인피니티 풀 클럽. 2027 시즌, 낮의 햇살부터 밤의 풀 파티까지 여름 하루를 온전히 비워 두는 공간입니다.</p>
       </div>
       <div class="fcol">
-        <h4>Menu</h4>
+        <h4>Spaces</h4>
         <ul>
-          <li><a href="#act1">I · Water</a></li>
-          <li><a href="#act2">II · Depth</a></li>
-          <li><a href="#act3">III · Liquid</a></li>
-          <li><a href="#act4">IV · Horizon</a></li>
+          <li><a href="#act2">Infinity Pool</a></li>
+          <li><a href="#act2">Private Cabana</a></li>
+          <li><a href="#act2">Pool Bar</a></li>
+          <li><a href="#act2">Sun Deck</a></li>
         </ul>
       </div>
       <div class="fcol">
-        <h4>Contact</h4>
+        <h4>Timetable</h4>
         <ul>
-          <li>hello@daylight.club</li>
-          <li>부산광역시 기장군 (가상 주소)</li>
-          <li>2027 Summer Season</li>
+          <li><a href="#act3">모닝 스위밍 &amp; 브런치</a></li>
+          <li><a href="#act3">선 데크 &amp; 시트러스 바</a></li>
+          <li><a href="#act3">선셋 어쿠스틱 &amp; 샴페인 아워</a></li>
+          <li><a href="#act3">나이트 풀 DJ 파티</a></li>
         </ul>
       </div>
       <div class="fcol">
-        <h4>Info</h4>
+        <h4>Reservation</h4>
         <ul>
-          <li>열람 09:00 · 21:00</li>
-          <li>수온 28°C</li>
-          <li>Instagram · YouTube (가상)</li>
+          <li>평일 데이패스 65,000원</li>
+          <li>주말 데이패스 85,000원</li>
+          <li>프라이빗 카바나 240,000원~</li>
+          <li><a href="mailto:hello@daylightpool.kr">hello@daylightpool.kr</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-note">
-      <p><b>샘플 안내</b>이 페이지는 크몽 '인터랙티브 웹페이지' 상품용으로 제작한 가상 샘플입니다. DAYLIGHT 브랜드와 모든 문구·수치는 실제와 관련이 없습니다.</p>
-      <p>© 2027 Daylight Sample · noindex</p>
+      <p>© 2027 Daylight Pool Club · Haeundae, Busan</p>
+      <p>매일 10:00–23:00 · 부산 해운대구 달맞이길 일대</p>
+      <p class="foot-disc">본 페이지는 가상의 풀 클럽 브랜드 홍보를 위해 제작된 인터랙티브 웹 샘플입니다.</p>
     </div>
   </div>
 </footer>
+
+<!-- ============ RESERVATION MODAL ============ -->
+<div class="rv" id="reserveModal" aria-hidden="true">
+  <div class="rv-backdrop" data-rv-close></div>
+  <div class="rv-sheet" role="dialog" aria-modal="true" aria-labelledby="rvTitle" tabindex="-1">
+    <button class="rv-close" type="button" aria-label="예약 창 닫기" data-rv-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="rv-view" id="rvFormView">
+      <p class="rv-kicker"><span>Reservation</span><i></i>2027 Season</p>
+      <h2 class="rv-h2" id="rvTitle">데이패스 · 카바나 예약</h2>
+      <p class="rv-lead">원하는 날짜와 시간대를 선택해 주세요. 가상 예약 체험이며 실제 결제나 확정은 이루어지지 않습니다.</p>
+      <p class="rv-slot" id="rvSlotNote" hidden></p>
+
+      <form id="rvForm" class="rv-form" novalidate>
+        <fieldset class="rv-field">
+          <legend>이용 상품</legend>
+          <div class="rv-types">
+            <label class="rv-type"><input type="radio" name="rvType" value="weekday" checked><span class="rv-type-body"><b>평일 데이패스</b><em>65,000원</em><small>1인 · 월–금</small></span></label>
+            <label class="rv-type"><input type="radio" name="rvType" value="weekend"><span class="rv-type-body"><b>주말 데이패스</b><em>85,000원</em><small>1인 · 토–일</small></span></label>
+            <label class="rv-type"><input type="radio" name="rvType" value="cabana"><span class="rv-type-body"><b>프라이빗 카바나</b><em>240,000원~</em><small>4인 전용</small></span></label>
+          </div>
+        </fieldset>
+
+        <div class="rv-row">
+          <label class="rv-field rv-field--date">
+            <span class="rv-label">방문 날짜</span>
+            <input type="date" id="rvDate" name="rvDate" min="2027-05-01" max="2027-09-30" required>
+          </label>
+          <label class="rv-field">
+            <span class="rv-label">도착 시간</span>
+            <select id="rvTime" name="rvTime">
+              <option value="10:00">10:00</option>
+              <option value="12:30" selected>12:30</option>
+              <option value="16:30">16:30</option>
+              <option value="19:30">19:30</option>
+            </select>
+          </label>
+          <label class="rv-field">
+            <span class="rv-label">인원</span>
+            <select id="rvGuests" name="rvGuests">
+              <option value="1">1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+            </select>
+          </label>
+        </div>
+        <p class="rv-note" id="rvNote" hidden></p>
+
+        <div class="rv-summary">
+          <span>예상 금액</span>
+          <b id="rvTotal">65,000원</b>
+        </div>
+        <p class="rv-msg" id="rvMsg" role="alert" hidden></p>
+        <button class="btn rv-submit" type="submit">예약 요청하기</button>
+      </form>
+    </div>
+
+    <div class="rv-view" id="rvDoneView" hidden>
+      <p class="rv-kicker"><span>Reservation</span><i></i>Received</p>
+      <h2 class="rv-h2" id="rvDoneTitle">예약 요청이 접수되었습니다</h2>
+      <p class="rv-lead">가상 예약 체험입니다. 실제 예약 확정이나 결제는 이루어지지 않습니다.</p>
+      <dl class="rv-receipt">
+        <div><dt>상품</dt><dd id="rvDoneType">평일 데이패스</dd></div>
+        <div><dt>날짜</dt><dd id="rvDoneDate">2027-07-01</dd></div>
+        <div><dt>도착 시간</dt><dd id="rvDoneTime">12:30</dd></div>
+        <div><dt>인원</dt><dd id="rvDoneGuests">1명</dd></div>
+        <div><dt>예상 금액</dt><dd id="rvDoneTotal">65,000원</dd></div>
+      </dl>
+      <p class="rv-contact">실제 예약 문의 <a href="mailto:hello@daylightpool.kr">hello@daylightpool.kr</a></p>
+      <button class="btn rv-submit" type="button" id="rvAgain">다시 예약해 보기</button>
+      <button class="rv-linkbtn" type="button" data-rv-close>닫기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -1226,28 +1434,15 @@ body.menu-open{overflow:hidden}
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  const waveCountEl = $('#waveCount');
-  let waveN = 0;
-  function bumpWaves() {
-    waveN++;
-    if (waveCountEl) {
-      waveCountEl.textContent = waveN.toLocaleString('en-US');
-      waveCountEl.classList.remove('bump');
-      void waveCountEl.offsetWidth;
-      waveCountEl.classList.add('bump');
-    }
-  }
-
   if (flutedCv) {
     let lastFl = 0;
-    const addFl = (e, strength, count) => {
+    const addFl = (e, strength) => {
       if (!flutedGL) return;
       const cw = flutedCv.clientWidth || 1, ch = flutedCv.clientHeight || 1;
       const asp = cw / ch;
       const px = (e.offsetX / cw) * asp;
       const py = 1 - (e.offsetY / ch);
       spawnRipple(flutedGL.ripples, 4, px, py, strength, performance.now() / 1000);
-      if (count) bumpWaves();
       if (reduce) drawFluted(performance.now() / 1000, 1000);
     };
     flutedCv.addEventListener('pointermove', (e) => {
@@ -1256,16 +1451,40 @@ body.menu-open{overflow:hidden}
       const now = performance.now();
       if (now - lastFl < 120) return;
       lastFl = now;
-      addFl(e, 0.75, false);
+      addFl(e, 0.75);
     });
-    flutedCv.addEventListener('pointerdown', (e) => { addFl(e, 1.05, true); });
+    flutedCv.addEventListener('pointerdown', (e) => { addFl(e, 1.05); });
   }
 
   const MOODS = {
-    morning: { name: 'Morning', sub: '아침의 맑은 민트빛', tint: [0.84, 1.05, 1.03], exp: 1.14, sat: 0.88, spark: 0.42, amp: 0.82 },
-    noon:    { name: 'Noon',    sub: '한낮의 투명한 에메랄드 블루', tint: [1.00, 1.02, 1.04], exp: 1.02, sat: 1.12, spark: 1.00, amp: 1.00 },
-    golden:  { name: 'Golden',  sub: '오후 늦은 금빛 윤슬', tint: [2.05, 0.92, 0.34], exp: 1.0, sat: 0.98, spark: 0.95, amp: 0.95 },
-    deep:    { name: 'Deep',    sub: '깊은 물속의 고요한 블루', tint: [0.40, 0.68, 1.12], exp: 0.86, sat: 1.08, spark: 0.55, amp: 1.45 }
+    morning: {
+      name: 'Morning', time: '10:00 – 12:30', arrival: '10:00',
+      program: '모닝 스위밍 & 브런치',
+      perk: '시즌패스 우선 입장 · 에그 베네딕트 & 콜드브루 26,000원',
+      rate: '평일 데이패스 65,000원 · 카바나 잔여 4석', status: '예약 가능',
+      tint: [0.84, 1.05, 1.03], exp: 1.14, sat: 0.88, spark: 0.42, amp: 0.82
+    },
+    noon: {
+      name: 'Noon', time: '12:30 – 16:30', arrival: '12:30',
+      program: '선 데크 & 시트러스 바',
+      perk: '시그니처 유자 하이볼 18,000원 · 칠아웃 라운지 음악',
+      rate: '평일 데이패스 65,000원 · 카바나 잔여 2석', status: '예약 가능',
+      tint: [1.00, 1.02, 1.04], exp: 1.02, sat: 1.12, spark: 1.00, amp: 1.00
+    },
+    golden: {
+      name: 'Golden', time: '16:30 – 19:30', arrival: '16:30',
+      program: '선셋 어쿠스틱 & 샴페인 아워',
+      perk: '웰컴 스파클링 1잔 포함 · 유자 셔벗 하이볼 18,000원',
+      rate: '평일 데이패스 65,000원 · 카바나 잔여 2석', status: '예약 가능',
+      tint: [2.05, 0.92, 0.34], exp: 1.0, sat: 0.98, spark: 0.95, amp: 0.95
+    },
+    deep: {
+      name: 'Deep', time: '19:30 – 23:00', arrival: '19:30',
+      program: '나이트 풀 DJ 파티',
+      perk: '언더워터 라이팅 · 게스트 DJ 하우스 셋 · 시그니처 하이볼 18,000원',
+      rate: '평일 데이패스 65,000원 · 카바나 잔여 3석', status: '예약 가능',
+      tint: [0.40, 0.68, 1.12], exp: 0.86, sat: 1.08, spark: 0.55, amp: 1.45
+    }
   };
   let moodKey = 'noon';
   const curMood = { tint: [1, 1.02, 1.04], exp: 1.02, sat: 1.12, spark: 1, amp: 1 };
@@ -1314,7 +1533,6 @@ body.menu-open{overflow:hidden}
     const px = ((clientX - r.left) / r.width) * asp;
     const py = 1 - (clientY - r.top) / r.height;
     spawnRipple(liquidGL.ripples, 6, px, py, strength, performance.now() / 1000);
-    if (count !== false) bumpWaves();
     if (reduce) drawLiquid(performance.now() / 1000, 1000);
   }
   if (a3Stage) {
@@ -1337,24 +1555,158 @@ body.menu-open{overflow:hidden}
     a3Stage.addEventListener('pointercancel', endDrag);
   }
   const moodBtns = $$('.mood');
-  const moodName = $('#moodName'), moodSub = $('#moodSub');
+  const moodName = $('#moodName'), moodTime = $('#moodTime'), moodStatus = $('#moodStatus');
+  const moodProgram = $('#moodProgram'), moodPerk = $('#moodPerk'), moodRate = $('#moodRate'), moodSlotLabel = $('#moodSlotLabel');
   function setMood(key) {
     if (!MOODS[key]) return;
     moodKey = key;
     moodBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.mood === key ? 'true' : 'false'));
-    if (moodName) moodName.textContent = MOODS[key].name;
-    if (moodSub) moodSub.textContent = MOODS[key].sub;
+    const m = MOODS[key];
+    if (moodName) moodName.textContent = m.name;
+    if (moodTime) moodTime.textContent = m.time;
+    if (moodStatus) moodStatus.textContent = m.status;
+    if (moodProgram) moodProgram.textContent = m.program;
+    if (moodPerk) moodPerk.textContent = m.perk;
+    if (moodRate) moodRate.textContent = m.rate;
+    if (moodSlotLabel) moodSlotLabel.textContent = m.arrival;
     if (a3Stage && liquidGL) {
       const r = a3Stage.getBoundingClientRect();
       if (r.width && r.height) {
         const asp = r.width / r.height;
         spawnRipple(liquidGL.ripples, 6, asp / 2, 0.5, 1.35, performance.now() / 1000);
       }
-      bumpWaves();
       if (reduce) drawLiquid(performance.now() / 1000, 1000);
     }
   }
   moodBtns.forEach((b) => b.addEventListener('click', () => setMood(b.dataset.mood)));
+  const moodReserve = $('#moodReserve');
+  if (moodReserve) moodReserve.addEventListener('click', () => { rvOpen(moodKey); });
+
+  /* ============================================================
+     RESERVATION MODAL
+     ============================================================ */
+  const rv = $('#reserveModal');
+  const rvSheet = rv ? $('.rv-sheet', rv) : null;
+  const openReserve = $('#openReserve');
+  const rvForm = $('#rvForm');
+  const rvFormView = $('#rvFormView');
+  const rvDoneView = $('#rvDoneView');
+  const rvDate = $('#rvDate');
+  const rvTime = $('#rvTime');
+  const rvGuests = $('#rvGuests');
+  const rvTotal = $('#rvTotal');
+  const rvMsg = $('#rvMsg');
+  const rvNote = $('#rvNote');
+  const rvSlotNote = $('#rvSlotNote');
+  const RV_PRICES = { weekday: 65000, weekend: 85000, cabana: 240000 };
+  let rvLastFocus = null;
+  const rvTypeName = () => {
+    const el = rvForm ? rvForm.querySelector('input[name="rvType"]:checked') : null;
+    return el ? el.value : 'weekday';
+  };
+  const rvFmt = (n) => n.toLocaleString('ko-KR') + '원';
+  const rvIsWeekend = (v) => {
+    if (!v) return false;
+    const d = new Date(v + 'T00:00:00');
+    const day = d.getDay();
+    return day === 0 || day === 6;
+  };
+  function rvSync() {
+    if (!rvForm) return;
+    let type = rvTypeName();
+    let msg = '';
+    if (rvNote) { rvNote.textContent = ''; rvNote.hidden = true; }
+    if (rvMsg && rvDate && rvDate.value) rvMsg.hidden = true;
+    if (type !== 'cabana' && rvDate && rvDate.value) {
+      const wk = rvIsWeekend(rvDate.value);
+      if ((wk && type === 'weekday') || (!wk && type === 'weekend')) {
+        const next = wk ? 'weekend' : 'weekday';
+        const radio = rvForm.querySelector('input[name="rvType"][value="' + next + '"]');
+        if (radio) { radio.checked = true; type = next; }
+        msg = wk ? '선택한 날짜는 토·일요일이라 주말 데이패스로 자동 선택했어요.' : '선택한 날짜는 평일이라 평일 데이패스로 자동 선택했어요.';
+      }
+    }
+    if (rvNote) { rvNote.textContent = msg; rvNote.hidden = !msg; }
+    if (rvGuests) {
+      if (type === 'cabana') { rvGuests.value = '4'; rvGuests.disabled = true; }
+      else rvGuests.disabled = false;
+    }
+    const guests = type === 'cabana' ? 4 : Math.max(1, parseInt(rvGuests ? rvGuests.value : '1', 10) || 1);
+    const total = type === 'cabana' ? RV_PRICES.cabana : RV_PRICES[type] * guests;
+    if (rvTotal) rvTotal.textContent = rvFmt(total) + (type === 'cabana' ? '~' : '');
+  }
+  function rvSetView(done) {
+    if (rvFormView) rvFormView.hidden = !!done;
+    if (rvDoneView) rvDoneView.hidden = !done;
+    if (rvSheet) rvSheet.setAttribute('aria-labelledby', done ? 'rvDoneTitle' : 'rvTitle');
+  }
+  function rvOpen(slotKey) {
+    if (!rv) return;
+    rvLastFocus = document.activeElement;
+    rvSetView(false);
+    if (rvMsg) rvMsg.hidden = true;
+    const slot = slotKey && MOODS[slotKey] ? MOODS[slotKey] : null;
+    if (slot) {
+      if (rvTime) rvTime.value = slot.arrival;
+      if (rvSlotNote) {
+        rvSlotNote.textContent = slot.name + ' 시간대 · ' + slot.time + ' (' + slot.program + ')'; rvSlotNote.hidden = false;
+      }
+    } else if (rvSlotNote) {
+      rvSlotNote.hidden = true;
+      rvSlotNote.textContent = '';
+    }
+    rvSync();
+    rv.classList.add('open');
+    rv.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('rv-open');
+    if (rvSheet) { try { rvSheet.focus({ preventScroll: true }); } catch (err) { rvSheet.focus(); } }
+  }
+  function rvClose() {
+    if (!rv) return;
+    rv.classList.remove('open');
+    rv.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('rv-open');
+    if (rvLastFocus && rvLastFocus.focus) { try { rvLastFocus.focus({ preventScroll: true }); } catch (err) {} }
+  }
+  if (rv && openReserve) {
+    openReserve.addEventListener('click', () => rvOpen());
+    $$('[data-rv-close]', rv).forEach((el) => el.addEventListener('click', rvClose));
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rv.classList.contains('open')) rvClose(); });
+    if (rvForm) {
+      rvForm.addEventListener('change', rvSync);
+      rvForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = rvDate ? rvDate.value : '';
+        if (!val) {
+          if (rvMsg) { rvMsg.textContent = '방문 날짜를 선택해 주세요.'; rvMsg.hidden = false; }
+          if (rvDate) rvDate.focus();
+          return;
+        }
+        const d = new Date(val + 'T00:00:00');
+        const min = new Date('2027-05-01T00:00:00'), max = new Date('2027-09-30T00:00:00');
+        if (d < min || d > max) {
+          if (rvMsg) { rvMsg.textContent = '2027 시즌 운영 기간(5월 1일 – 9월 30일) 안에서 선택해 주세요.'; rvMsg.hidden = false; }
+          if (rvDate) rvDate.focus();
+          return;
+        }
+        if (rvMsg) rvMsg.hidden = true;
+        const type = rvTypeName();
+        const guests = type === 'cabana' ? 4 : Math.max(1, parseInt(rvGuests.value, 10) || 1);
+        const total = type === 'cabana' ? RV_PRICES.cabana : RV_PRICES[type] * guests;
+        const typeLabel = type === 'cabana' ? '프라이빗 카바나 (4인)' : (type === 'weekend' ? '주말 데이패스' : '평일 데이패스');
+        const doneType = $('#rvDoneType'), doneDate = $('#rvDoneDate'), doneTime = $('#rvDoneTime'), doneGuests = $('#rvDoneGuests'), doneTotal = $('#rvDoneTotal');
+        if (doneType) doneType.textContent = typeLabel;
+        if (doneDate) doneDate.textContent = val + ' (' + ['일','월','화','수','목','금','토'][d.getDay()] + ')';
+        if (doneTime) doneTime.textContent = rvTime ? rvTime.value : '12:30';
+        if (doneGuests) doneGuests.textContent = guests + '명';
+        if (doneTotal) doneTotal.textContent = rvFmt(total) + (type === 'cabana' ? '~' : '');
+        rvSetView(true);
+        if (rvSheet) { rvSheet.scrollTop = 0; try { rvSheet.focus({ preventScroll: true }); } catch (err) {} }
+      });
+    }
+    const rvAgain = $('#rvAgain');
+    if (rvAgain) rvAgain.addEventListener('click', () => rvSetView(false));
+  }
 
   /* ============================================================
      VISIBILITY
